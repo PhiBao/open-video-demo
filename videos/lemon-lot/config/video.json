@@ -1,0 +1,40 @@
+{
+  "name": "lemon-lot",
+  "output": "out/lemon-lot.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "voice": "en-US-GuyNeural",
+  "rate": "-4%",
+  "volume": "+0%",
+  "pad": 0.45,
+  "trim": 0.6,
+  "crf": 20,
+  "preset": "medium",
+  "burn_subtitles": true,
+  "loudness": "I=-16:TP=-1.5:LRA=11",
+  "subtitle_style": "FontName=DejaVu Sans,FontSize=30,PrimaryColour=&HFFFFFF,OutlineColour=&H80000000,BorderStyle=1,Outline=2,Shadow=1,MarginV=46,PlayResX=1920,PlayResY=1080",
+  "theme": {
+    "bg": "#F2ECDF",
+    "accent1": "#C8321F",
+    "accent2": "#12100E",
+    "accent3": "#E3F04A",
+    "ink": "#12100E",
+    "muted": "#6B6558",
+    "faint": "#8A8272",
+    "hi": "#C8321F",
+    "hi2": "#2F6B4F",
+    "subc": "#C8321F",
+    "shade": "rgba(18,16,14,.10)"
+  },
+  "branding": {
+    "name": "LEMON LOT",
+    "tagline": "EVERY LOT HAS A LEMON. ONE OF YOURS IS IT.",
+    "sub": "A sixty second trading game with hidden hands and a real pot.",
+    "note": "No wallet. No popups. One click to sit down.",
+    "meta": "Solana Blitz v11 &middot; MagicBlock &middot; devnet",
+    "headline": "<b>Trade your lemon away<br>before the bell.</b>",
+    "links": "lemon-lot.vercel.app &middot; github.com/PhiBao/lemon-lot",
+    "footnote": "Sold as seen. No refunds."
+  }
+}

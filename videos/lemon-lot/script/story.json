@@ -1,0 +1,111 @@
+{
+  "voice": "en-US-GuyNeural",
+  "segments": [
+    {
+      "id": "s1_title",
+      "text": "Every lot has a lemon, and one of yours is it. This is Lemon Lot, a sixty second trading game where your worst lot is the thing you most want to sell.",
+      "scene": { "kind": "card", "template": "title" }
+    },
+    {
+      "id": "s2_problem",
+      "text": "Most online games hide the trick in the house edge. You pay, you pull, and the odds were never yours to check. Lemon Lot puts the trick in the other players hands instead, and lets you trade around it.",
+      "scene": {
+        "kind": "card",
+        "template": "title-left",
+        "vars": {
+          "kicker": "THE PROBLEM",
+          "name": "THE HOUSE HIDES IT.",
+          "tagline": "YOU PAY. YOU PULL. THE ODDS WERE NEVER YOURS TO CHECK.",
+          "sub": "Gacha, packs and crash games take their cut before you ever see a card.",
+          "note": "Lemon Lot removes the house from the middle of the trade.",
+          "meta": "the problem &middot; hidden odds &middot; no recourse"
+        }
+      }
+    },
+    {
+      "id": "s3_product",
+      "text": "You sit down in one click. No wallet, no popups, and the table deals four lots to every seat. The yellow banner is your secret: the coin you are collecting. Nobody else at this table can see it. One of your lots has a red stamp. It is a dud, worth a fifth of its face, and only you can see that stamp. So you pick a lot from the next seat and offer the swap. Public offer, private hand.",
+      "scene": {
+        "kind": "page",
+        "take": "app",
+        "src": "https://lemon-lot.vercel.app",
+        "zoom": 1.0,
+        "wait_for": ["text=Every lot"],
+        "settle": 1.0,
+        "setup": [
+          { "action": "click", "sel": "text=Sit down", "wait_for": ["text=COLLECTING"], "wait_timeout": 120000, "after": 1.0 }
+        ],
+        "actions": [
+          { "action": "move", "x": 0.5, "y": 0.35, "dur": 1.0, "cue": 1 },
+          { "action": "move", "x": 0.26, "y": 0.12, "dur": 0.9, "cue": 2 },
+          { "action": "click", "sel": "text=LOT 01", "idx": 0, "cue": 3 },
+          { "action": "click", "sel": "text=LOT 01", "idx": 1, "cue": 4 },
+          { "action": "click", "sel": "text=Offer swap", "after": 0.6, "wait_for": ["text=YOU OFFER"], "wait_timeout": 30000 }
+        ]
+      }
+    },
+    {
+      "id": "s4_privacy",
+      "text": "Now ask the table to read your hand as if it were another seat. It comes back empty. Your hand lives in a private account that only your own key can open, so the other seats only ever see the faces.",
+      "scene": {
+        "kind": "page",
+        "take": "app",
+        "actions": [
+          { "action": "move", "x": 0.82, "y": 0.12, "dur": 0.9, "cue": 1 },
+          { "action": "click", "sel": "text=Check privacy", "cue": 1, "after": 0.6, "wait_for": ["text=DENIED"], "wait_timeout": 45000 }
+        ]
+      }
+    },
+    {
+      "id": "s5_bell",
+      "text": "Sixty seconds is all you get, and the clock does not care who is winning. When it runs out, the bell rings and every hand opens at once, duds and all. The lots are priced at live values, so a good story only counts if the set behind it is worth something. The best set takes the pot, and the payout settles where anyone can check it.",
+      "scene": {
+        "kind": "page",
+        "take": "app",
+        "actions": [
+          { "action": "move", "x": 0.71, "y": 0.07, "dur": 1.0, "cue": 1 },
+          { "action": "move", "x": 0.32, "y": 0.38, "dur": 1.2, "cue": 2 },
+          { "action": "move", "x": 0.5, "y": 0.45, "dur": 1.0, "cue": 4, "wait_for": ["text=took the pot"], "wait_timeout": 180000 }
+        ]
+      }
+    },
+    {
+      "id": "s6_proof",
+      "text": "We did not trust our own demo either. So the whole round also runs as a script that claims a seat, deals, swaps, rings the bell and settles. Every check passed, including the one where a stranger tried to steal a seat that was already taken.",
+      "scene": {
+        "kind": "term",
+        "title": "lemon-lot - end to end check",
+        "lines": [
+          { "at": 0.4, "type": "cmd", "text": "pnpm test:e2e", "cps": 16 },
+          { "at": 3.5, "text": "deal + privacy OK", "cls": "white" },
+          { "at": 5.5, "text": "swap OK", "cls": "white" },
+          { "at": 7.5, "text": "bell OK winner=3 scores=100031,500308,500155,1000616", "cls": "dim" },
+          { "at": 10.5, "text": "settle OK (winner human=false)", "cls": "dim" },
+          { "at": 12.5, "type": "rule" },
+          { "at": 13.5, "text": "double-claim rejected: true", "cls": "green" },
+          { "at": 15.5, "text": "E2E PASS", "cls": "green", "flash": "g" }
+        ]
+      }
+    },
+    {
+      "id": "s7_receipts",
+      "text": "And every claim in this video is a transaction you can open yourself. The program, the seat claim, the deal and the payout are all linked on the proof page.",
+      "scene": {
+        "kind": "page",
+        "src": "https://lemon-lot.vercel.app/proof",
+        "zoom": 1.25,
+        "wait_for": ["text=Receipts"],
+        "settle": 1.0,
+        "actions": [
+          { "action": "scrollTo", "sel": "text=TWO HUMANS AT ONE TABLE", "dur": 1.4, "cue": 1 },
+          { "action": "scrollTo", "sel": "text=A ROUND THAT PAID OUT", "dur": 1.4, "cue": 2 }
+        ]
+      }
+    },
+    {
+      "id": "s8_close",
+      "text": "Lemon Lot. Every lot has a lemon, so trade yours away before the bell. The yard is open at lemon lot dot vercel dot app, sold as seen.",
+      "scene": { "kind": "card", "template": "close" }
+    }
+  ]
+}

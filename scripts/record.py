@@ -701,7 +701,7 @@ def record_take(browser, clip, members, cfg, playwright=None):
     pg.goto(resolve_src(head["src"]), wait_until="domcontentloaded", timeout=90000)
     ensure_demo()
     for sel in head.get("wait_for", []):
-        if not wait_target(sel, 45000):
+        if not wait_target(sel, 120000):
             warn(f"{state['sid']}: selector {sel!r} not found")
     pg.wait_for_timeout(int(float(head.get("settle", 1.0)) * 1000))
     ensure_demo()
@@ -726,7 +726,7 @@ def record_take(browser, clip, members, cfg, playwright=None):
             # A continuing segment's wait_for is on camera: the viewer sees
             # the app finish what the previous segment started.
             for sel in scene.get("wait_for", []):
-                if not wait_target(sel, 45000):
+                if not wait_target(sel, 120000):
                     warn(f"{sid}: selector {sel!r} not found")
         run_actions(scene.get("actions", []), scene, start, cues)
         done = time.time()
